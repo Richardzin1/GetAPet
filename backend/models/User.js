@@ -1,0 +1,37 @@
+const { Schema } = require("mongoose");
+
+// import database connection.
+const mongoose = require("../db/conn");
+
+//create schema
+
+const User = mongoose.model(
+  "User",
+  new Schema(
+    {
+      name: {
+        type: String,
+        required: true,
+      },
+      email: {
+        type: String,
+        required: true,
+      },
+      phone: {
+        type: String,
+        required: true,
+      },
+      image: {
+        type: String,
+      },
+      password: {
+        type: String,
+        required: true,
+      },
+    },
+    { timestamps: true },
+  ),
+);
+
+
+module.exports = User;
